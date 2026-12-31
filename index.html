@@ -3,161 +3,174 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
 <title>Kendi Zekâmız</title>
 <style>
-body {
-  margin: 0;
-  background: #10131b;
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
-header {
-  padding: 25px;
-  text-align: center;
-  color: #72d6c9;
-  font-size: 25px;
-  font-weight: bold;
-}
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 20px;
-}
-#chat {
-  height: 55vh;
-  overflow-y: auto;
-  background: #1c2230;
-  border-radius: 15px;
-  padding: 15px;
-}
-.message {
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 10px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.user { background: #284d55; }
-.ai { background: #30394b; }
-.controls {
-  display: flex;
-  gap: 8px;
-  margin-top: 15px;
-}
-input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px;
-  border-radius: 10px;
-  border: none;
-  background: #252d3d;
-  color: white;
-}
-button {
-  padding: 12px 18px;
-  border: none;
-  border-radius: 10px;
-  background: #72d6c9;
-  color: #10131b;
-  font-weight: bold;
-}
-button:disabled {
-  opacity: .5;
-}
+:root{--glow:#00e5d4;--user:#164e63;--bot:#18243a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#183b55,#080d19 65%);color:#eef5ff;font-family:Arial;height:100dvh}
+.app{height:100%;max-width:850px;margin:auto;display:flex;flex-direction:column;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 3px;border-bottom:1px solid #ffffff20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:bold}
+.orb{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,white,var(--glow) 25%,#176b9b 65%,#15152f);box-shadow:0 0 22px var(--glow)}
+button{border:1px solid #ffffff25;background:#17243a;color:white;padding:11px 14px;border-radius:12px;cursor:pointer}
+main{flex:1;overflow:auto;padding:18px 3px}
+.welcome{text-align:center;margin:12vh 0 30px;color:#a9b8ce;line-height:1.6}
+.welcome .orb{width:75px;height:75px;margin:auto auto 20px}
+h1{font-size:27px;background:linear-gradient(90deg,var(--glow),#9b5cff);background-clip:text;color:transparent}
+.message{display:flex;margin:15px 0}
+.user{justify-content:flex-end}
+.bubble{max-width:88%;padding:14px 16px;border-radius:18px;background:var(--bot);border:1px solid #ffffff15;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.user .bubble{background:var(--user);border-color:var(--glow);border-bottom-right-radius:5px}
+.assistant .bubble{border-bottom-left-radius:5px}
+footer{padding:12px 0 5px;border-top:1px solid #ffffff20}
+.inputbox{display:flex;gap:8px;background:#111a2b;border:1px solid #ffffff25;border-radius:17px;padding:7px}
+textarea{flex:1;resize:none;max-height:120px;min-height:42px;border:0;outline:0;background:transparent;color:white;padding:12px;font:16px Arial}
+#send{background:var(--glow);color:#04111c;font-weight:bold;border:0}
+.note{text-align:center;color:#687991;font-size:11px;margin-top:9px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.settings{width:100%;max-width:440px;max-height:90vh;overflow:auto;background:#111a2b;border:1px solid #ffffff30;border-radius:20px;padding:20px}
+.settings label{display:block;margin:14px 0 7px;color:#aebed3;font-size:13px}
+.settings input,.settings select,.settings textarea{width:100%;background:#091321;color:white;border:1px solid #ffffff30;border-radius:10px;padding:12px;font:15px Arial}
+.settings textarea{height:75px}
 </style>
 </head>
 <body>
-
-<header>KENDİ ZEKÂMIZ</header>
-
-<main>
-<div id="chat">
-<div class="message ai">
-Merhaba. Ben Kendi Zekâmız.
-
-Birlikte öğrenmeye ve gelişmeye başlayabiliriz.
+<div class="app">
+<header>
+<div class="brand"><div class="orb"></div><span id="brand">KENDİ ZEKÂMIZ</span></div>
+<div>
+<button onclick="newChat()">＋</button>
+<button onclick="openSettings()">⚙</button>
 </div>
-</div>
-
-<div class="controls">
-<input id="message" placeholder="Bir şey sor...">
-<button id="send" onclick="sendMessage()">Gönder</button>
+</header>
+<main id="chat">
+<div class="welcome" id="welcome">
+<div class="orb"></div>
+<h1>Birlikte düşünelim.</h1>
+Merak ettiğin her şeyi sor.<br>Yeni fikirler, yeni ihtimaller keşfedelim.
 </div>
 </main>
+<footer>
+<div class="inputbox">
+<textarea id="message" placeholder="Bir şeyler sor..." rows="1"></textarea>
+<button id="send" onclick="sendMessage()">➤</button>
+</div>
+<div class="note">Kendi Zekâmız · Birlikte öğrenir, birlikte gelişiriz.</div>
+</footer>
+</div>
+
+<div class="modal" id="modal">
+<div class="settings">
+<h2>⚙ Kişiselleştir</h2>
+<label>Asistanın adı</label>
+<input id="assistantName" placeholder="Kendi Zekâmız">
+<label>Renk teması</label>
+<select id="theme">
+<option value="#00e5d4">Turkuaz</option>
+<option value="#a66cff">Mor</option>
+<option value="#3994ff">Mavi</option>
+<option value="#35df83">Yeşil</option>
+</select>
+<label>Kullanıcı mesaj rengi</label>
+<input id="userColor" type="color" value="#164e63">
+<label>Asistan mesaj rengi</label>
+<input id="botColor" type="color" value="#18243a">
+<label>Cevap uzunluğu</label>
+<select id="length">
+<option>Kısa</option><option selected>Normal</option><option>Detaylı</option>
+</select>
+<label>Kişilik</label>
+<select id="personality">
+<option>Samimi ve doğal</option><option>Analitik</option><option>Bilimsel</option><option>Yaratıcı</option>
+</select>
+<label>Ek talimatların</label>
+<textarea id="instructions" placeholder="Asistanın nasıl davranmasını istersin?"></textarea>
+<button style="width:100%;margin-top:18px" onclick="saveSettings()">Kaydet</button>
+<button style="width:100%;margin-top:8px" onclick="closeSettings()">Kapat</button>
+</div>
+</div>
 
 <script>
-const API_URL =
-"https://wispy-snowflake-d5b9.matteyaswami.workers.dev/";
+const API_URL="https://wispy-snowflake-d5b9.matteyaswami.workers.dev/";
+let history=JSON.parse(localStorage.getItem("kz_history")||"[]");
+let settings=JSON.parse(localStorage.getItem("kz_settings")||"{}");
+const $=id=>document.getElementById(id);
 
-const chat = document.getElementById("chat");
-const input = document.getElementById("message");
-const button = document.getElementById("send");
-
-let history = [];
-
-function addMessage(text, type) {
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.textContent = text;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
-  return div;
+function applySettings(){
+document.documentElement.style.setProperty("--glow",settings.glow||"#00e5d4");
+document.documentElement.style.setProperty("--user",settings.user||"#164e63");
+document.documentElement.style.setProperty("--bot",settings.bot||"#18243a");
+$("brand").textContent=(settings.name||"Kendi Zekâmız").toUpperCase();
 }
-
-async function sendMessage() {
-  const message = input.value.trim();
-  if (!message || button.disabled) return;
-
-  addMessage(message, "user");
-  input.value = "";
-  button.disabled = true;
-
-  const loading = addMessage("Düşünüyorum...", "ai");
-
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: message,
-        history: history
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Bağlantı hatası.");
-    }
-
-    loading.textContent = data.answer || "Cevap alınamadı.";
-
-    history.push(
-      { role: "user", text: message },
-      { role: "model", text: data.answer }
-    );
-
-    history = history.slice(-20);
-
-  } catch (error) {
-    loading.textContent = "Bağlantı hatası: " + error.message;
-  }
-
-  button.disabled = false;
-  input.focus();
-  chat.scrollTop = chat.scrollHeight;
+function addMessage(role,text){
+$("welcome").style.display="none";
+let div=document.createElement("div");
+div.className="message "+role;
+let bubble=document.createElement("div");
+bubble.className="bubble";
+bubble.textContent=text;
+div.appendChild(bubble);
+$("chat").appendChild(div);
+$("chat").scrollTop=$("chat").scrollHeight;
 }
-
-input.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    sendMessage();
-  }
-});
+function renderHistory(){
+history.forEach(m=>addMessage(m.role,m.content));
+}
+function newChat(){
+history=[];
+localStorage.setItem("kz_history","[]");
+$("chat").innerHTML='<div class="welcome" id="welcome"><div class="orb"></div><h1>Birlikte düşünelim.</h1>Merak ettiğin her şeyi sor.<br>Yeni fikirler, yeni ihtimaller keşfedelim.</div>';
+}
+async function sendMessage(){
+let input=$("message");
+let message=input.value.trim();
+if(!message)return;
+input.value="";
+addMessage("user",message);
+history.push({role:"user",content:message});
+localStorage.setItem("kz_history",JSON.stringify(history));
+$("send").disabled=true;
+addMessage("assistant","Düşünüyorum...");
+let loading=$("chat").lastChild;
+try{
+let instruction="Sen "+(settings.name||"Kendi Zekâmız")+" adlı bir yapay zekâ asistanısın. Kişilik: "+(settings.personality||"Samimi ve doğal")+". Cevap uzunluğu: "+(settings.length||"Normal")+". "+(settings.instructions||"");
+let response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:instruction+"\n\nKullanıcının mesajı: "+message,history:history.slice(-20,-1)})});
+if(!response.ok)throw new Error("Sunucu hatası: "+response.status);
+let data=await response.json();
+if(!data.answer)throw new Error("Yanıt alınamadı.");
+loading.querySelector(".bubble").textContent=data.answer;
+history.push({role:"assistant",content:data.answer});
+localStorage.setItem("kz_history",JSON.stringify(history));
+}catch(error){
+loading.querySelector(".bubble").textContent="Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene. ("+error.message+")";
+history.pop();
+localStorage.setItem("kz_history",JSON.stringify(history));
+}
+$("send").disabled=false;
+input.focus();
+}
+function openSettings(){
+$("assistantName").value=settings.name||"Kendi Zekâmız";
+$("theme").value=settings.glow||"#00e5d4";
+$("userColor").value=settings.user||"#164e63";
+$("botColor").value=settings.bot||"#18243a";
+$("length").value=settings.length||"Normal";
+$("personality").value=settings.personality||"Samimi ve doğal";
+$("instructions").value=settings.instructions||"";
+$("modal").classList.add("show");
+}
+function closeSettings(){$("modal").classList.remove("show")}
+function saveSettings(){
+settings={name:$("assistantName").value.trim()||"Kendi Zekâmız",glow:$("theme").value,user:$("userColor").value,bot:$("botColor").value,length:$("length").value,personality:$("personality").value,instructions:$("instructions").value};
+localStorage.setItem("kz_settings",JSON.stringify(settings));
+applySettings();closeSettings();
+}
+$("message").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+applySettings();
+renderHistory();
 </script>
-
 </body>
 </html>
