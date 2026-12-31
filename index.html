@@ -6,171 +6,785 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d19">
 <title>Kendi Zekâmız</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+
 <style>
-:root{--glow:#00e5d4;--user:#164e63;--bot:#18243a}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#183b55,#080d19 65%);color:#eef5ff;font-family:Arial;height:100dvh}
-.app{height:100%;max-width:850px;margin:auto;display:flex;flex-direction:column;padding:14px}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 3px;border-bottom:1px solid #ffffff20}
-.brand{display:flex;align-items:center;gap:10px;font-weight:bold}
-.orb{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,white,var(--glow) 25%,#176b9b 65%,#15152f);box-shadow:0 0 22px var(--glow)}
-button{border:1px solid #ffffff25;background:#17243a;color:white;padding:11px 14px;border-radius:12px;cursor:pointer}
-main{flex:1;overflow:auto;padding:18px 3px}
-.welcome{text-align:center;margin:12vh 0 30px;color:#a9b8ce;line-height:1.6}
-.welcome .orb{width:75px;height:75px;margin:auto auto 20px}
-h1{font-size:27px;background:linear-gradient(90deg,var(--glow),#9b5cff);background-clip:text;color:transparent}
-.message{display:flex;margin:15px 0}
-.user{justify-content:flex-end}
-.bubble{max-width:88%;padding:14px 16px;border-radius:18px;background:var(--bot);border:1px solid #ffffff15;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.user .bubble{background:var(--user);border-color:var(--glow);border-bottom-right-radius:5px}
-.assistant .bubble{border-bottom-left-radius:5px}
-footer{padding:12px 0 5px;border-top:1px solid #ffffff20}
-.inputbox{display:flex;gap:8px;background:#111a2b;border:1px solid #ffffff25;border-radius:17px;padding:7px}
-textarea{flex:1;resize:none;max-height:120px;min-height:42px;border:0;outline:0;background:transparent;color:white;padding:12px;font:16px Arial}
-#send{background:var(--glow);color:#04111c;font-weight:bold;border:0}
-.note{text-align:center;color:#687991;font-size:11px;margin-top:9px}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.settings{width:100%;max-width:440px;max-height:90vh;overflow:auto;background:#111a2b;border:1px solid #ffffff30;border-radius:20px;padding:20px}
-.settings label{display:block;margin:14px 0 7px;color:#aebed3;font-size:13px}
-.settings input,.settings select,.settings textarea{width:100%;background:#091321;color:white;border:1px solid #ffffff30;border-radius:10px;padding:12px;font:15px Arial}
-.settings textarea{height:75px}
+:root {
+  --glow:#00e5d4;
+  --user:#164e63;
+  --bot:#18243a;
+  --bg:#080d19;
+  --panel:#111a2b;
+  --muted:#8193ad;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 50% -20%,#183b55,var(--bg) 65%);
+  color:#eef5ff;
+  font-family:Arial,sans-serif;
+  height:100dvh;
+}
+
+.app {
+  height:100%;
+  max-width:850px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  padding:14px;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 3px;
+  border-bottom:1px solid #ffffff16;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+  font-size:14px;
+}
+
+.orb {
+  width:40px;
+  height:40px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffffff,#00e5d4 24%,#176b9b 65%,#15152f);
+  box-shadow:0 0 20px #00e5d444;
+}
+
+.header-actions {
+  display:flex;
+  gap:7px;
+}
+
+.icon-btn {
+  width:42px;
+  height:42px;
+  border:1px solid #ffffff18;
+  background:#17243a;
+  color:#dcecff;
+  border-radius:14px;
+  font-size:21px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.icon-btn:active {
+  transform:scale(.94);
+}
+
+main {
+  flex:1;
+  overflow:auto;
+  padding:18px 3px;
+  scroll-behavior:smooth;
+}
+
+.welcome {
+  text-align:center;
+  margin:12vh 0 30px;
+  color:#a9b8ce;
+  line-height:1.7;
+}
+
+.welcome .orb {
+  width:82px;
+  height:82px;
+  margin:0 auto 20px;
+  box-shadow:0 0 35px #00e5d455;
+}
+
+h1 {
+  font-size:27px;
+  background:linear-gradient(90deg,var(--glow),#9b5cff);
+  background-clip:text;
+  color:transparent;
+}
+
+.message {
+  display:flex;
+  margin:15px 0;
+}
+
+.user {justify-content:flex-end}
+
+.bubble {
+  max-width:88%;
+  padding:14px 16px;
+  border-radius:18px;
+  background:var(--bot);
+  border:1px solid #ffffff12;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.user .bubble {
+  background:var(--user);
+  border-color:#ffffff22;
+  border-bottom-right-radius:5px;
+}
+
+.assistant .bubble {
+  border-bottom-left-radius:5px;
+}
+
+footer {
+  padding:12px 0 5px;
+  border-top:1px solid #ffffff18;
+}
+
+.inputbox {
+  display:flex;
+  gap:8px;
+  background:#111a2b;
+  border:1px solid #ffffff20;
+  border-radius:18px;
+  padding:7px;
+  align-items:center;
+}
+
+textarea {
+  flex:1;
+  resize:none;
+  max-height:120px;
+  min-height:42px;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:white;
+  padding:12px;
+  font:16px Arial;
+}
+
+#send {
+  background:var(--glow);
+  color:#04111c;
+  font-weight:bold;
+  border:0;
+  border-radius:13px;
+  min-width:45px;
+  height:45px;
+  font-size:19px;
+  cursor:pointer;
+}
+
+#send:disabled {
+  opacity:.5;
+}
+
+.note {
+  text-align:center;
+  color:#687991;
+  font-size:11px;
+  margin-top:10px;
+}
+
+/* MODAL */
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  backdrop-filter:blur(8px);
+  z-index:5;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+
+.modal.show {
+  display:flex;
+}
+
+.panel {
+  width:100%;
+  max-width:440px;
+  max-height:85vh;
+  overflow:auto;
+  background:linear-gradient(145deg,#17243a,#0e1728);
+  border:1px solid #ffffff20;
+  border-radius:23px;
+  padding:21px;
+  box-shadow:0 20px 70px #0009;
+}
+
+.panel h2 {
+  font-size:19px;
+  margin:3px 0 8px;
+}
+
+.panel-desc {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:22px;
+  line-height:1.5;
+}
+
+.setting-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  background:#ffffff08;
+  border:1px solid #ffffff12;
+  border-radius:15px;
+  padding:13px;
+  margin:11px 0;
+}
+
+.setting-info strong {
+  display:block;
+  font-size:14px;
+  font-weight:normal;
+}
+
+.setting-info small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.color-control {
+  position:relative;
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  border-radius:13px;
+  overflow:hidden;
+  border:2px solid #ffffff40;
+  box-shadow:0 0 12px #0005;
+}
+
+.color-control input {
+  position:absolute;
+  width:150%;
+  height:150%;
+  top:-25%;
+  left:-25%;
+  cursor:pointer;
+  border:0;
+  padding:0;
+  background:transparent;
+}
+
+.panel-btn {
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border-radius:13px;
+  border:1px solid #ffffff18;
+  background:#ffffff0c;
+  color:#eaf5ff;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.panel-btn.primary {
+  background:var(--glow);
+  color:#061521;
+  font-weight:bold;
+  border:0;
+}
+
+/* CHAT HISTORY */
+
+.history-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  border:1px solid #ffffff12;
+  border-radius:15px;
+  background:#ffffff08;
+  margin:9px 0;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.history-item:active {
+  background:#ffffff17;
+}
+
+.history-icon {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:#00e5d415;
+  color:var(--glow);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  flex-shrink:0;
+}
+
+.history-text {
+  flex:1;
+  min-width:0;
+}
+
+.history-text strong {
+  display:block;
+  font-size:13px;
+  font-weight:normal;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.history-text small {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.empty-history {
+  text-align:center;
+  color:var(--muted);
+  padding:35px 10px;
+  font-size:13px;
+  line-height:1.7;
+}
 </style>
 </head>
+
 <body>
+
 <div class="app">
+
 <header>
-<div class="brand"><div class="orb"></div><span id="brand">KENDİ ZEKÂMIZ</span></div>
-<div>
-<button onclick="newChat()">＋</button>
-<button onclick="openSettings()">⚙</button>
-</div>
+  <div class="brand">
+    <div class="orb"></div>
+    <span>KENDİ ZEKÂMIZ</span>
+  </div>
+
+  <div class="header-actions">
+    <button class="icon-btn" onclick="openHistory()" title="Sohbet geçmişi">☰</button>
+    <button class="icon-btn" onclick="newChat()" title="Yeni sohbet">＋</button>
+    <button class="icon-btn" onclick="openSettings()" title="Renk ayarları">⚙</button>
+  </div>
 </header>
-<main id="chat">
-<div class="welcome" id="welcome">
-<div class="orb"></div>
-<h1>Birlikte düşünelim.</h1>
-Merak ettiğin her şeyi sor.<br>Yeni fikirler, yeni ihtimaller keşfedelim.
-</div>
-</main>
+
+<main id="chat"></main>
+
 <footer>
-<div class="inputbox">
-<textarea id="message" placeholder="Bir şeyler sor..." rows="1"></textarea>
-<button id="send" onclick="sendMessage()">➤</button>
-</div>
-<div class="note">Kendi Zekâmız · Birlikte öğrenir, birlikte gelişiriz.</div>
+  <div class="inputbox">
+    <textarea id="message" placeholder="Bir şeyler sor..." rows="1"></textarea>
+    <button id="send" onclick="sendMessage()">➤</button>
+  </div>
+  <div class="note">
+    Kendi Zekâmız · Birlikte öğrenir, birlikte gelişiriz.
+  </div>
 </footer>
+
 </div>
 
-<div class="modal" id="modal">
-<div class="settings">
-<h2>⚙ Kişiselleştir</h2>
-<label>Asistanın adı</label>
-<input id="assistantName" placeholder="Kendi Zekâmız">
-<label>Renk teması</label>
-<select id="theme">
-<option value="#00e5d4">Turkuaz</option>
-<option value="#a66cff">Mor</option>
-<option value="#3994ff">Mavi</option>
-<option value="#35df83">Yeşil</option>
-</select>
-<label>Kullanıcı mesaj rengi</label>
-<input id="userColor" type="color" value="#164e63">
-<label>Asistan mesaj rengi</label>
-<input id="botColor" type="color" value="#18243a">
-<label>Cevap uzunluğu</label>
-<select id="length">
-<option>Kısa</option><option selected>Normal</option><option>Detaylı</option>
-</select>
-<label>Kişilik</label>
-<select id="personality">
-<option>Samimi ve doğal</option><option>Analitik</option><option>Bilimsel</option><option>Yaratıcı</option>
-</select>
-<label>Ek talimatların</label>
-<textarea id="instructions" placeholder="Asistanın nasıl davranmasını istersin?"></textarea>
-<button style="width:100%;margin-top:18px" onclick="saveSettings()">Kaydet</button>
-<button style="width:100%;margin-top:8px" onclick="closeSettings()">Kapat</button>
+<!-- RENK AYARLARI -->
+
+<div class="modal" id="settingsModal">
+  <div class="panel">
+    <h2>Görünüm</h2>
+    <div class="panel-desc">
+      Sohbetinin renklerini kendi zevkine göre düzenle.
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Kullanıcı mesajları</strong>
+        <small>Kendi mesajlarının rengi</small>
+      </div>
+      <div class="color-control" id="userPreview">
+        <input type="color" id="userColor" value="#164e63">
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <strong>Asistan mesajları</strong>
+        <small>Asistanın cevaplarının rengi</small>
+      </div>
+      <div class="color-control" id="botPreview">
+        <input type="color" id="botColor" value="#18243a">
+      </div>
+    </div>
+
+    <button class="panel-btn primary" onclick="saveSettings()">Değişiklikleri kaydet</button>
+    <button class="panel-btn" onclick="closeSettings()">Kapat</button>
+  </div>
 </div>
+
+<!-- ESKİ SOHBETLER -->
+
+<div class="modal" id="historyModal">
+  <div class="panel">
+    <h2>Sohbet geçmişi</h2>
+    <div class="panel-desc">
+      Önceki konuşmaların burada saklanır.
+    </div>
+
+    <div id="historyList"></div>
+
+    <button class="panel-btn" onclick="closeHistory()">Kapat</button>
+  </div>
 </div>
 
 <script>
 const API_URL="https://wispy-snowflake-d5b9.matteyaswami.workers.dev/";
-let history=JSON.parse(localStorage.getItem("kz_history")||"[]");
-let settings=JSON.parse(localStorage.getItem("kz_settings")||"{}");
+
 const $=id=>document.getElementById(id);
 
-function applySettings(){
-document.documentElement.style.setProperty("--glow",settings.glow||"#00e5d4");
-document.documentElement.style.setProperty("--user",settings.user||"#164e63");
-document.documentElement.style.setProperty("--bot",settings.bot||"#18243a");
-$("brand").textContent=(settings.name||"Kendi Zekâmız").toUpperCase();
+let settings=JSON.parse(localStorage.getItem("kz_settings")||"{}");
+
+let conversations=JSON.parse(
+  localStorage.getItem("kz_conversations")||"null"
+);
+
+let activeId=localStorage.getItem("kz_active");
+
+function createId(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 }
-function addMessage(role,text){
-$("welcome").style.display="none";
-let div=document.createElement("div");
-div.className="message "+role;
-let bubble=document.createElement("div");
-bubble.className="bubble";
-bubble.textContent=text;
-div.appendChild(bubble);
-$("chat").appendChild(div);
-$("chat").scrollTop=$("chat").scrollHeight;
+
+/* ESKİ SÜRÜMDEN SOHBETLERİ KURTAR */
+
+if(!Array.isArray(conversations)){
+  let oldHistory=JSON.parse(localStorage.getItem("kz_history")||"[]");
+
+  conversations=[];
+
+  if(oldHistory.length){
+    conversations.push({
+      id:createId(),
+      title:oldHistory.find(m=>m.role==="user")?.content?.slice(0,40)||"Eski sohbet",
+      messages:oldHistory,
+      updatedAt:Date.now()
+    });
+  }
 }
-function renderHistory(){
-history.forEach(m=>addMessage(m.role,m.content));
+
+/* VERİLERİ SAKLA */
+
+function saveConversations(){
+  localStorage.setItem("kz_conversations",JSON.stringify(conversations));
+  localStorage.setItem("kz_active",activeId||"");
 }
+
+/* AKTİF SOHBET */
+
+function currentConversation(){
+  return conversations.find(c=>c.id===activeId);
+}
+
+function createConversation(){
+  let conversation={
+    id:createId(),
+    title:"Yeni sohbet",
+    messages:[],
+    updatedAt:Date.now()
+  };
+
+  conversations.unshift(conversation);
+  activeId=conversation.id;
+
+  saveConversations();
+  renderChat();
+}
+
+/* UYGULAMA AÇILINCA */
+
+if(!conversations.length){
+  createConversation();
+}else{
+  if(!conversations.some(c=>c.id===activeId)){
+    activeId=conversations[0].id;
+  }
+
+  saveConversations();
+  renderChat();
+}
+
+/* SOHBET GÖRÜNTÜLE */
+
+function renderChat(){
+  let chat=$("chat");
+  chat.innerHTML="";
+
+  let conversation=currentConversation();
+
+  if(!conversation || !conversation.messages.length){
+    chat.innerHTML=`
+      <div class="welcome">
+        <div class="orb"></div>
+        <h1>Birlikte düşünelim.</h1>
+        Merak ettiğin her şeyi sor.<br>
+        Yeni fikirler, yeni ihtimaller keşfedelim.
+      </div>
+    `;
+    return;
+  }
+
+  conversation.messages.forEach(m=>{
+    addMessage(m.role,m.content,false);
+  });
+
+  chat.scrollTop=chat.scrollHeight;
+}
+
+function addMessage(role,text,scroll=true){
+  let div=document.createElement("div");
+  div.className="message "+role;
+
+  let bubble=document.createElement("div");
+  bubble.className="bubble";
+  bubble.textContent=text;
+
+  div.appendChild(bubble);
+  $("chat").appendChild(div);
+
+  if(scroll){
+    $("chat").scrollTop=$("chat").scrollHeight;
+  }
+
+  return div;
+}
+
+/* YENİ SOHBET - ESKİLER SİLİNMEZ */
+
 function newChat(){
-history=[];
-localStorage.setItem("kz_history","[]");
-$("chat").innerHTML='<div class="welcome" id="welcome"><div class="orb"></div><h1>Birlikte düşünelim.</h1>Merak ettiğin her şeyi sor.<br>Yeni fikirler, yeni ihtimaller keşfedelim.</div>';
+  createConversation();
 }
+
+/* SOHBET GEÇMİŞİ */
+
+function openHistory(){
+  renderHistoryList();
+  $("historyModal").classList.add("show");
+}
+
+function closeHistory(){
+  $("historyModal").classList.remove("show");
+}
+
+function renderHistoryList(){
+  let list=$("historyList");
+  list.innerHTML="";
+
+  if(!conversations.length){
+    list.innerHTML='<div class="empty-history">Henüz kayıtlı sohbet bulunmuyor.</div>';
+    return;
+  }
+
+  conversations
+    .slice()
+    .sort((a,b)=>b.updatedAt-a.updatedAt)
+    .forEach(c=>{
+      if(!c.messages.length)return;
+
+      let item=document.createElement("div");
+      item.className="history-item";
+
+      let icon=document.createElement("div");
+      icon.className="history-icon";
+      icon.textContent="◷";
+
+      let info=document.createElement("div");
+      info.className="history-text";
+
+      let title=document.createElement("strong");
+      title.textContent=c.title||"Sohbet";
+
+      let date=document.createElement("small");
+      date.textContent=new Date(c.updatedAt).toLocaleString("tr-TR",{
+        day:"2-digit",
+        month:"short",
+        hour:"2-digit",
+        minute:"2-digit"
+      });
+
+      info.appendChild(title);
+      info.appendChild(date);
+
+      let arrow=document.createElement("span");
+      arrow.textContent="›";
+      arrow.style.color="#8ca5bd";
+      arrow.style.fontSize="23px";
+
+      item.appendChild(icon);
+      item.appendChild(info);
+      item.appendChild(arrow);
+
+      item.onclick=()=>{
+        activeId=c.id;
+        saveConversations();
+        renderChat();
+        closeHistory();
+      };
+
+      list.appendChild(item);
+    });
+
+  if(!list.children.length){
+    list.innerHTML='<div class="empty-history">Henüz kayıtlı sohbet bulunmuyor.</div>';
+  }
+}
+
+/* MESAJ GÖNDER */
+
 async function sendMessage(){
-let input=$("message");
-let message=input.value.trim();
-if(!message)return;
-input.value="";
-addMessage("user",message);
-history.push({role:"user",content:message});
-localStorage.setItem("kz_history",JSON.stringify(history));
-$("send").disabled=true;
-addMessage("assistant","Düşünüyorum...");
-let loading=$("chat").lastChild;
-try{
-let instruction="Sen "+(settings.name||"Kendi Zekâmız")+" adlı bir yapay zekâ asistanısın. Kişilik: "+(settings.personality||"Samimi ve doğal")+". Cevap uzunluğu: "+(settings.length||"Normal")+". "+(settings.instructions||"");
-let response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:instruction+"\n\nKullanıcının mesajı: "+message,history:history.slice(-20,-1)})});
-if(!response.ok)throw new Error("Sunucu hatası: "+response.status);
-let data=await response.json();
-if(!data.answer)throw new Error("Yanıt alınamadı.");
-loading.querySelector(".bubble").textContent=data.answer;
-history.push({role:"assistant",content:data.answer});
-localStorage.setItem("kz_history",JSON.stringify(history));
-}catch(error){
-loading.querySelector(".bubble").textContent="Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene. ("+error.message+")";
-history.pop();
-localStorage.setItem("kz_history",JSON.stringify(history));
+  let input=$("message");
+  let message=input.value.trim();
+
+  if(!message)return;
+
+  let conversation=currentConversation();
+  if(!conversation)return;
+
+  input.value="";
+
+  if(!conversation.messages.length){
+    conversation.title=message.slice(0,42)+(message.length>42?"...":"");
+  }
+
+  let userMessage={role:"user",content:message};
+
+  conversation.messages.push(userMessage);
+  conversation.updatedAt=Date.now();
+
+  saveConversations();
+
+  addMessage("user",message);
+
+  $("send").disabled=true;
+
+  let loading=addMessage("assistant","Düşünüyorum...");
+
+  try{
+    let previousHistory=conversation.messages.slice(0,-1).slice(-20);
+
+    let response=await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        message:message,
+        history:previousHistory
+      })
+    });
+
+    if(!response.ok){
+      throw new Error("Sunucu hatası: "+response.status);
+    }
+
+    let data=await response.json();
+
+    if(!data.answer){
+      throw new Error("Yanıt alınamadı.");
+    }
+
+    loading.querySelector(".bubble").textContent=data.answer;
+
+    conversation.messages.push({
+      role:"assistant",
+      content:data.answer
+    });
+
+    conversation.updatedAt=Date.now();
+
+    saveConversations();
+
+  }catch(error){
+
+    loading.querySelector(".bubble").textContent=
+      "Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene. ("+error.message+")";
+
+    conversation.messages.pop();
+    conversation.messages.pop();
+
+    saveConversations();
+
+  }finally{
+    $("send").disabled=false;
+    input.focus();
+  }
 }
-$("send").disabled=false;
-input.focus();
+
+/* RENK AYARLARI */
+
+function applySettings(){
+  let user=settings.user||"#164e63";
+  let bot=settings.bot||"#18243a";
+
+  document.documentElement.style.setProperty("--user",user);
+  document.documentElement.style.setProperty("--bot",bot);
+
+  $("userColor").value=user;
+  $("botColor").value=bot;
+
+  $("userPreview").style.background=user;
+  $("botPreview").style.background=bot;
 }
+
 function openSettings(){
-$("assistantName").value=settings.name||"Kendi Zekâmız";
-$("theme").value=settings.glow||"#00e5d4";
-$("userColor").value=settings.user||"#164e63";
-$("botColor").value=settings.bot||"#18243a";
-$("length").value=settings.length||"Normal";
-$("personality").value=settings.personality||"Samimi ve doğal";
-$("instructions").value=settings.instructions||"";
-$("modal").classList.add("show");
+  applySettings();
+  $("settingsModal").classList.add("show");
 }
-function closeSettings(){$("modal").classList.remove("show")}
+
+function closeSettings(){
+  $("settingsModal").classList.remove("show");
+}
+
 function saveSettings(){
-settings={name:$("assistantName").value.trim()||"Kendi Zekâmız",glow:$("theme").value,user:$("userColor").value,bot:$("botColor").value,length:$("length").value,personality:$("personality").value,instructions:$("instructions").value};
-localStorage.setItem("kz_settings",JSON.stringify(settings));
-applySettings();closeSettings();
+  settings={
+    user:$("userColor").value,
+    bot:$("botColor").value
+  };
+
+  localStorage.setItem("kz_settings",JSON.stringify(settings));
+
+  applySettings();
+  closeSettings();
 }
-$("message").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+
+$("userColor").addEventListener("input",e=>{
+  $("userPreview").style.background=e.target.value;
+});
+
+$("botColor").addEventListener("input",e=>{
+  $("botPreview").style.background=e.target.value;
+});
+
+/* ENTER İLE GÖNDER */
+
+$("message").addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+/* VERİLERİ KORU */
+
+window.addEventListener("pagehide",()=>{
+  saveConversations();
+});
+
 applySettings();
-renderHistory();
+
 </script>
 </body>
 </html>
