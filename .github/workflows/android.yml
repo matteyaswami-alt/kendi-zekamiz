@@ -109,7 +109,6 @@ jobs:
           print("Yeni uygulama ikonları tanımlandı.")
           PY
       - name: APK oluştur
-
         run: |
           cd android
           chmod +x gradlew
