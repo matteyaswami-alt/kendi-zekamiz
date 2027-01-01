@@ -124,6 +124,10 @@ jobs:
           p.write_text(s)
           print("Yeni uygulama ikonları tanımlandı.")
           PY
+      - name: Varsayılan Android ikonunu kaldır
+        run: |
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
       - name: APK oluştur
         run: |
           cd android
