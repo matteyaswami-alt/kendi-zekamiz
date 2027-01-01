@@ -84,8 +84,32 @@ jobs:
           <resources><color name="ic_launcher_background">#080514</color></resources>
           ''')
           PY
+        
+        
+      - name: Android ana ekran ikonunu sabitle
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
 
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+
+          if 'android:icon=' in s:
+              s = re.sub(r'android:icon="[^"]+"', 'android:icon="@mipmap/ic_launcher"', s, count=1)
+          else:
+              s = re.sub(r'<application\b', '<application android:icon="@mipmap/ic_launcher"', s, count=1)
+
+          if 'android:roundIcon=' in s:
+              s = re.sub(r'android:roundIcon="[^"]+"', 'android:roundIcon="@mipmap/ic_launcher_round"', s, count=1)
+          else:
+              s = re.sub(r'<application\b', '<application android:roundIcon="@mipmap/ic_launcher_round"', s, count=1)
+
+          p.write_text(s)
+          print("Yeni uygulama ikonları tanımlandı.")
+          PY
       - name: APK oluştur
+
         run: |
           cd android
           chmod +x gradlew
