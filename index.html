@@ -29,7 +29,66 @@ body.no-wave .wave{display:none}
 @media(min-width:600px){.app{padding-left:24px;padding-right:24px}.home-grid{max-width:560px}.hero-core{margin-top:22px}.chat-screen{padding-left:4px;padding-right:4px}.settings-screen{max-width:650px;width:100%;margin:auto}.theme-grid{grid-template-columns:repeat(3,1fr)}.core-grid{grid-template-columns:repeat(6,1fr)}}
 @media(max-height:700px){.hero-core{width:155px;height:155px;margin:0 auto}.hero-sub{margin-bottom:8px}.home-tile{min-height:60px}.home-grid{margin:8px 0}}
 </style>
-</head>
+
+/* KZ - Living Form */
+.chat-screen{position:relative;isolation:isolate}
+.living-stage{
+ position:absolute;inset:0;z-index:-1;
+ display:grid;place-items:center;
+ overflow:hidden;pointer-events:none;
+}
+.living-aura{
+ position:absolute;width:min(88vw,390px);aspect-ratio:1;
+ border-radius:50%;
+ background:radial-gradient(circle,
+ rgba(160,75,255,.13),rgba(35,160,255,.045) 42%,transparent 70%);
+ filter:blur(16px);
+ animation:auraBreath 8s ease-in-out infinite;
+}
+.living-form{
+ width:min(76vw,320px);height:auto;
+ overflow:visible;
+ opacity:.48;
+ filter:drop-shadow(0 0 10px #9d55ff);
+ animation:formFloat 9s ease-in-out infinite;
+}
+.living-orbits{transform-origin:200px 200px;animation:orbitTurn 32s linear infinite}
+.living-petals{transform-origin:200px 200px;animation:petalTurn 24s ease-in-out infinite}
+.living-inner{transform-origin:200px 200px;animation:innerTurn 17s linear infinite}
+.living-line{
+ fill:none;stroke:url(#livingGradient);
+ stroke-width:1.35;stroke-linecap:round;
+ opacity:.8;
+}
+.living-glow{fill:none;stroke:#bd8cff;stroke-width:3;opacity:.18;filter:blur(4px)}
+.living-center{
+ fill:url(#centerGradient);
+ filter:drop-shadow(0 0 12px #b66cff);
+ animation:centerPulse 4s ease-in-out infinite;
+ transform-origin:200px 200px;
+}
+.chat-list{position:relative;z-index:1}
+.chat-list:empty{background:transparent}
+.chat-screen:has(.chat-list .message) .living-form{opacity:.22}
+@keyframes auraBreath{
+ 0%,100%{transform:scale(.88);opacity:.55}
+ 50%{transform:scale(1.12);opacity:1}
+}
+@keyframes formFloat{
+ 0%,100%{transform:translateY(-5px) scale(.98)}
+ 50%{transform:translateY(5px) scale(1.025)}
+}
+@keyframes orbitTurn{to{transform:rotate(360deg)}}
+@keyframes petalTurn{0%,100%{transform:rotate(0) scale(.96)}50%{transform:rotate(22deg) scale(1.04)}}
+@keyframes innerTurn{to{transform:rotate(-360deg)}}
+@keyframes centerPulse{
+ 0%,100%{transform:scale(.82);opacity:.7}
+ 50%{transform:scale(1.18);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .living-stage *{animation:none!important}
+}
+</style>
 <body>
 <div class="app" id="app">
 <header class="topbar">
@@ -41,9 +100,47 @@ body.no-wave .wave{display:none}
  <h1 class="hero-title">Birlikte düşünelim.</h1><p class="hero-sub">Merak ettiğin her şeyi sor.<br>Yeni fikirler, yeni ihtimaller keşfedelim.</p>
  <div class="wave"></div>
  <div class="home-grid"><button class="home-tile" onclick="showScreen('chat')"><span class="tile-icon">▢</span>Sohbet</button><button class="home-tile" onclick="newChat()"><span class="tile-icon">＋</span>Yeni Sohbet</button><button class="home-tile" onclick="openHistory()"><span class="tile-icon">◷</span>Geçmiş</button><button class="home-tile" onclick="showScreen('settings')"><span class="tile-icon">⚙</span>Ayarlar</button></div>
+</section>chat-list" id="chatList"></div></section>
+<section class="screen chat-screen" id="chatScreen">
+ <div class="living-stage" aria-hidden="true">
+  <div class="living-aura"></div>
+  <svg class="living-form" viewBox="0 0 400 400">
+   <defs>
+    <linearGradient id="livingGradient" x1="0" y1="0" x2="1" y2="1">
+     <stop stop-color="#55eaff"/>
+     <stop offset=".48" stop-color="#c17aff"/>
+     <stop offset="1" stop-color="#ff9ce9"/>
+    </linearGradient>
+    <radialGradient id="centerGradient">
+     <stop stop-color="#fff"/>
+     <stop offset=".25" stop-color="#d9a4ff"/>
+     <stop offset="1" stop-color="#762aff" stop-opacity="0"/>
+    </radialGradient>
+   </defs>
+   <g class="living-orbits">
+    <ellipse class="living-line" cx="200" cy="200" rx="184" ry="75" transform="rotate(32 200 200)"/>
+    <ellipse class="living-line" cx="200" cy="200" rx="184" ry="75" transform="rotate(-32 200 200)"/>
+    <ellipse class="living-line" cx="200" cy="200" rx="145" ry="190"/>
+   </g>
+   <g class="living-petals">
+    <path class="living-line" d="M200 200 C115 155 145 60 200 28 C255 60 285 155 200 200Z"/>
+    <path class="living-line" d="M200 200 C115 245 145 340 200 372 C255 340 285 245 200 200Z"/>
+    <path class="living-line" d="M200 200 C155 115 60 145 28 200 C60 255 155 285 200 200Z"/>
+    <path class="living-line" d="M200 200 C245 115 340 145 372 200 C340 255 245 285 200 200Z"/>
+    <path class="living-line" d="M200 200 C140 170 165 100 200 72 C235 100 260 170 200 200Z"/>
+    <path class="living-line" d="M200 200 C260 230 235 300 200 328 C165 300 140 230 200 200Z"/>
+   </g>
+   <g class="living-inner">
+    <ellipse class="living-line" cx="200" cy="200" rx="78" ry="35"/>
+    <ellipse class="living-line" cx="200" cy="200" rx="78" ry="35" transform="rotate(60 200 200)"/>
+    <ellipse class="living-line" cx="200" cy="200" rx="78" ry="35" transform="rotate(120 200 200)"/>
+   </g>
+   <circle class="living-center" cx="200" cy="200" r="24"/>
+  </svg>
+ </div>
+ <div class="chat-list" id="chatList"></div>
 </section>
-<section class="screen chat-screen" id="chatScreen"><div class="chat-list" id="chatList"></div></section>
-<section class="screen settings-screen" id="settingsScreen">
+
  <div class="backline"><button onclick="showScreen('home')">‹</button><strong>Ayarlar</strong></div>
  <h2 class="screen-heading">Kendi Zekâmız</h2><p class="screen-sub">Görünümü ve çalışma biçimini kendi tercihlerinle düzenle.</p>
  <button class="setting-card" onclick="openAppearance('tema')"><span class="setting-icon">◉</span><span class="setting-copy"><strong>Görünüm ve Tema</strong><small>Altı tema, renkler, arka plan ve canlı çekirdek</small></span><span class="chevron">›</span></button>
