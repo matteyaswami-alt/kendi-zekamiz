@@ -34,6 +34,7 @@ jobs:
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "Kendi Zekâmız" "com.kendizekamiz.app" --web-dir www
           npx cap add android
+          npx cap sync android
 
       - name: Yeni uygulama ikonunu Android boyutlarına hazırla
         run: |
